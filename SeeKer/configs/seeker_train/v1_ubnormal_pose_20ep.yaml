@@ -1,0 +1,36 @@
+# SeeKer training on UBnormal pose data
+version: v1_ubnormal_pose_20ep
+description: Train SeeKer 20 epochs on UBnormal pose data at data/UBnormal/pose
+
+seeker_pose:
+  train: data/UBnormal/pose/train
+  validation: data/UBnormal/pose/validation
+  test: data/UBnormal/pose/test
+
+seeker_gt:
+  source_flat_dir: data/UBnormal/gt
+  validation: data/UBnormal/gt/validation
+  test: data/UBnormal/gt/test
+  note: Ground-truth files are NumPy arrays with .txt names; script links them by split.
+
+seeker_train:
+  dataset: UBnormal
+  epochs: 20
+  model_lr: 0.001
+  batch_size: 256
+  seg_len: 24
+  seg_stride: 1
+  model_optimizer: adam
+  n_layers: 1
+  expansion_factor: 3
+  droppout: 0
+  filter_conf: 0
+  train_seg_conf_th: 0.0
+  device: cuda
+  num_workers: 0
+  seed: 999
+
+paths:
+  data_dir: data
+  exp_dir: exp_dir
+  runs_dir: runs/seeker_train

@@ -1,0 +1,32 @@
+# SeeKer training on ShanghaiTech pose tracked with ReID osnet_x1_0 (Market1501)
+version: v1_osnet_x1_0_reid_train_20ep
+description: Train SeeKer 20 epochs on ReID-tracked keypoints (osnet_x1_0 Market1501)
+
+reid_tracking:
+  config: configs/reid_tracking/v1_osnet_x1_0_market1501.yaml
+  tracked_flat_dir: data/ShanghaiTech/pose_reid_tracked/v1_osnet_x1_0_market1501
+
+seeker_pose:
+  train: data/ShanghaiTech/pose_reid_tracked/v1_osnet_x1_0_market1501/seeker/train
+  test: data/ShanghaiTech/pose_reid_tracked/v1_osnet_x1_0_market1501/seeker/test
+
+seeker_train:
+  dataset: ShanghaiTech
+  epochs: 20
+  model_lr: 0.001
+  batch_size: 256
+  seg_len: 24
+  seg_stride: 1
+  model_optimizer: adam
+  n_layers: 1
+  expansion_factor: 3
+  droppout: 0
+  filter_conf: 0
+  train_seg_conf_th: 0.0
+  device: cuda
+  num_workers: 0
+  seed: 999
+
+paths:
+  exp_dir: exp_dir
+  runs_dir: runs/seeker_train

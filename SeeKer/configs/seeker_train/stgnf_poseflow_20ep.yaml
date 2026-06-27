@@ -1,0 +1,28 @@
+# SeeKer training on ShanghaiTech pose from STG-NF/PoseFlow
+version: stgnf_poseflow_20ep
+description: Train SeeKer 20 epochs on STG-NF/PoseFlow tracked keypoints
+
+seeker_pose:
+  train: data/ShanghaiTech/pose/train
+  test: data/ShanghaiTech/pose/test
+
+seeker_train:
+  dataset: ShanghaiTech
+  epochs: 20
+  model_lr: 0.001
+  batch_size: 256
+  seg_len: 24
+  seg_stride: 1
+  model_optimizer: adam
+  n_layers: 1
+  expansion_factor: 3
+  droppout: 0
+  filter_conf: 0
+  train_seg_conf_th: 0.0
+  device: cuda
+  num_workers: 0
+  seed: 999
+  sigma: 0
+
+paths:
+  runs_dir: runs/seeker_train

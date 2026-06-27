@@ -1,0 +1,29 @@
+# v2 — OSNet-AIN x1_0 multi-source domain generalization (torchreid MODEL_ZOO)
+# Trained on MSMT17 + DukeMTMC-reID + CUHK03 (MS+D+C), evaluated on Market1501.
+# Chosen as general-purpose checkpoint for unseen surveillance domains (e.g. ShanghaiTech).
+# Paper SeeKer does not specify checkpoint; this is an explicit assumption documented here.
+version: v2_osnet_ain_x1_0_multi_source
+description: OSNet-AIN x1_0 multi-source (MS+D+C->M), torchreid MODEL_ZOO
+
+model:
+  name: osnet_ain_x1_0
+  checkpoint: external/deep-person-reid/checkpoints/osnet_ain_x1_0_multi_source_msd_c_to_m.pth.tar
+  checkpoint_url: https://drive.google.com/uc?id=1nIrszJVYSHf3Ej8-j6DTFdWz8EnO42PB
+  checkpoint_note: "Multi-source DG MS+D+C->M, Rank-1 73.3 mAP 45.8 (Zhou et al. TPAMI'21 MODEL_ZOO)"
+
+tracker:
+  match_score_thresh: 0.55
+  cosine_thresh: 0.50
+  appearance_weight: 0.7
+  iou_weight: 0.3
+  iou_gate: 0.05
+  center_dist_ratio: 0.5
+  max_age: 30
+  feature_momentum: 0.9
+  crop_margin: 0.10
+  batch_size: 32
+  device: cuda
+
+paths:
+  vid_root: C:/Users/shion/Desktop/server/ShanghaiTech/ShangHaiTech
+  output_base: data/ShanghaiTech/pose_reid_tracked

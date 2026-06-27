@@ -1,0 +1,13 @@
+# Index of ReID tracking experiment configs.
+# To add a new version: copy an existing YAML, change version + model fields, run via run_tracking.ps1.
+active: v2_osnet_ain_x1_0_multi_source
+
+versions:
+  v1_osnet_x1_0_market1501:
+    file: v1_osnet_x1_0_market1501.yaml
+    model: osnet_x1_0
+    note: Market1501 same-domain (first experiment)
+  v2_osnet_ain_x1_0_multi_source:
+    file: v2_osnet_ain_x1_0_multi_source.yaml
+    model: osnet_ain_x1_0
+    note: Multi-source MS+D+C->M (current default)
